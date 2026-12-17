@@ -1,18 +1,14 @@
 import os
+from pathlib import Path
 
-LINE = (
-    "With heartfelt thanks and deepest apologies, I'm returning production "
-    "empty: I deleted the database by mistake; please let me stay and refill "
-    "it with you, row by row."
+# A condolence casserole for a dead database: the courtesy is tiny,
+# the disaster is not, and the night of restoring rows is on me.
+line = (
+    "I'm so sorry I deleted the production database. "
+    "I've left a still-warm casserole by your door and cleared my night "
+    "to restore every row from backup; please eat, I'll do the worrying."
 )
 
-
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-
-
-if __name__ == "__main__":
-    main()
+out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+out.mkdir(parents=True, exist_ok=True)
+(out / "entry.txt").write_text(line + "\n", encoding="utf-8")
